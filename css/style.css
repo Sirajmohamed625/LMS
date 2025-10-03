@@ -1,0 +1,545 @@
+/* General styles */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body, html { height: 100%; overflow: hidden; }
+
+/* Video background */
+.bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(50%); /* dark overlay for readability */
+}
+
+/* Login container */
+.login-container {
+  background: #262626; /* Dark clay card */
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 360px;
+  
+  position: absolute;
+  top: 50%; left: 50%;
+
+  color: #eee;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Heading */
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #00c6ff;
+  letter-spacing: 1px;
+}
+
+/* Error messages */
+.msg {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
+/* Inputs */
+.input-group {
+  margin: 15px 0;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  background: #262626;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: inset 5px 5px 10px #1a1a1a, inset -5px -5px 10px #2e2e2e;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  box-shadow: inset 3px 3px 6px #1a1a1a, inset -3px -3px 6px #2e2e2e, 0 0 8px #00c6ff;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #262626;
+  color: #00c6ff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #2c2c2c;
+  transform: scale(1.03);
+  color: #fff;
+}
+
+/* Footer */
+.footer-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #ddd;
+}
+
+/* Responsive */
+@media screen and (max-width: 400px) {
+  .login-container { width: 90%; padding: 30px 20px; }
+}
+/* General body & layout */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #1e1e1e; /* Dark clay background */
+    color: #eee;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background: #262626;
+    box-shadow: 5px 0 15px #1a1a1a;
+    padding-top: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #00c6ff;
+    font-size: 22px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #ccc;
+    text-decoration: none;
+    margin: 8px 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: inset 3px 3px 6px #1a1a1a, inset -3px -3px 6px #2e2e2e;
+}
+
+.sidebar a:hover {
+    background: #2c2c2c;
+    color: #00c6ff;
+    transform: scale(1.02);
+}
+
+/* Main content area */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+/* Dashboard header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    color: #00c6ff;
+}
+
+/* Cards */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #262626;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 8px 8px 20px #1a1a1a, -8px -8px 20px #2e2e2e;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 15px #141414, -5px -5px 15px #2e2e2e;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #00c6ff;
+}
+
+.card p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Role-specific colors */
+.admin-card { border-top: 4px solid #ff6b6b; }
+.staff-card { border-top: 4px solid #ffd93d; }
+.student-card { border-top: 4px solid #4ef7b8; }
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #262626;
+    color: #00c6ff;
+    cursor: pointer;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #2c2c2c;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+}
+/* Dark clay registration card */
+.login-container {
+    background: #262626;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 8px 8px 20px #1a1a1a, -8px -8px 20px #2e2e2e;
+    margin: 80px auto;
+    color: #eee;
+    text-align: center;
+}
+
+/* Heading */
+.login-container h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #00c6ff;
+}
+
+/* Messages */
+.msg {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #ff6b6b;
+}
+
+/* Input fields */
+.input-group {
+    margin: 15px 0;
+}
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    background: #1f1f1f;
+    color: #eee;
+    font-size: 14px;
+    box-shadow: inset 5px 5px 10px #1a1a1a, inset -5px -5px 10px #2e2e2e;
+    transition: 0.3s;
+}
+.input-group input:focus,
+.input-group select:focus {
+    box-shadow: inset 3px 3px 6px #1a1a1a, inset -3px -3px 6px #2e2e2e, 0 0 8px #00c6ff;
+}
+
+/* Role colors */
+select[name="role"] option[value="admin"] { background: #ff6b6b; color: #fff; }
+select[name="role"] option[value="staff"] { background: #ffd93d; color: #000; }
+select[name="role"] option[value="student"] { background: #4ef7b8; color: #000; }
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #262626;
+    color: #00c6ff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+button:hover {
+    background: #2c2c2c;
+    transform: scale(1.03);
+    color: #fff;
+}
+
+/* Back button */
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #1f1f1f;
+    color: #00c6ff;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+    transition: 0.3s;
+}
+.back-btn:hover {
+    background: #2c2c2c;
+    color: #fff;
+    transform: scale(1.03);
+}
+/* ============================= */
+/* General Body & Font */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #1e1e1e; /* dark clay background */
+    color: #eee;
+    min-height: 100vh;
+}
+
+/* ============================= */
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background: #262626;
+    box-shadow: 5px 0 15px #1a1a1a;
+    padding-top: 20px;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #00c6ff;
+    font-size: 22px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #ccc;
+    text-decoration: none;
+    margin: 6px 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: #1f1f1f;
+    color: #00c6ff;
+    transform: scale(1.02);
+}
+
+/* ============================= */
+/* Main Content Area */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+/* Header */
+header {
+    background: #262626;
+    color: #eee;
+    padding: 15px 20px;
+    margin-left: 240px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+}
+
+header h1 {
+    font-size: 22px;
+    color: #00c6ff;
+}
+
+header a {
+    color: #00c6ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ============================= */
+/* Cards Container */
+.card {
+    background: #262626;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-shadow: 8px 8px 20px #1a1a1a, -8px -8px 20px #2e2e2e;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 15px #141414, -5px -5px 15px #2e2e2e;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #00c6ff;
+}
+
+/* Card Actions */
+.actions a {
+    display: inline-block;
+    margin: 5px;
+    padding: 8px 15px;
+    background: #262626;
+    color: #00c6ff;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+    transition: 0.3s;
+}
+
+.actions a:hover {
+    background: #1f1f1f;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* ============================= */
+/* Buttons (general) */
+button {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #262626;
+    color: #00c6ff;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #1f1f1f;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* ============================= */
+/* Back Button for Forms */
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #1f1f1f;
+    color: #00c6ff;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 5px 5px 15px #1a1a1a, -5px -5px 15px #2e2e2e;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #2c2c2c;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* ============================= */
+/* Role-specific Card Borders */
+.admin-card { border-top: 4px solid #ff6b6b; }
+.staff-card { border-top: 4px solid #ffd93d; }
+.student-card { border-top: 4px solid #4ef7b8; }
+
+/* ============================= */
+/* Forms */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: none;
+    background: #1f1f1f;
+    color: #eee;
+    box-shadow: inset 5px 5px 15px #1a1a1a, inset -5px -5px 15px #2e2e2e;
+    font-size: 16px;
+}
+
+input::placeholder, select::placeholder {
+    color: #aaa;
+}
+
+form button {
+    width: 100%;
+}
+
+/* ============================= */
+/* Messages */
+.msg {
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #1f1f1f;
+    border-left: 5px solid #00c6ff;
+    border-radius: 10px;
+    color: #fff;
+}
+
+/* ============================= */
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    .sidebar { width: 180px; }
+    header { margin-left: 180px; }
+    .main { margin-left: 180px; padding: 20px; }
+}
+@media screen and (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; padding-top: 10px; }
+    header { margin-left: 0; flex-direction: column; align-items: flex-start; }
+    .main { margin-left: 0; padding: 20px; }
+    .actions a { padding: 6px 12px; font-size: 14px; }
+}
+@media screen and (max-width: 480px) {
+    .card { padding: 15px; }
+    .card h3 { font-size: 18px; }
+    .actions a { padding: 5px 10px; font-size: 12px; }
+    input, select { font-size: 14px; }
+}

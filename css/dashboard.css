@@ -1,0 +1,250 @@
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #262626;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 20px;
+    color: #eee;
+}
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #00c6ff;
+}
+.sidebar a {
+    display: block;
+    padding: 12px 20px;
+    color: #ccc;
+    text-decoration: none;
+    margin: 6px 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+.sidebar a:hover {
+    background: #1f1f1f;
+    color: #00c6ff;
+}
+
+/* Main content */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+header {
+    background: #262626;
+    color: #eee;
+    padding: 15px 20px;
+    margin-left: 240px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+}
+header h1 {
+    font-size: 22px;
+    color: #00c6ff;
+}
+header a {
+    color: #00c6ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Cards */
+.card {
+    background: #262626;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+}
+.card h3 {
+    margin-bottom: 15px;
+    color: #00c6ff;
+}
+
+/* Card Actions */
+.actions a {
+    display: inline-block;
+    margin: 5px;
+    padding: 8px 15px;
+    background: #262626;
+    color: #00c6ff;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.actions a:hover {
+    background: #1f1f1f;
+    color: #fff;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+    .sidebar { width: 180px; }
+    header { margin-left: 180px; }
+    .main { margin-left: 180px; padding: 20px; }
+}
+@media screen and (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; padding-top: 10px; }
+    header { margin-left: 0; flex-direction: column; align-items: flex-start; }
+    .main { margin-left: 0; padding: 20px; }
+    .actions a { padding: 6px 12px; font-size: 14px; }
+}
+@media screen and (max-width: 480px) {
+    .card { padding: 15px; }
+    .card h3 { font-size: 18px; }
+    .actions a { padding: 5px 10px; font-size: 12px; }
+}
+.manage-courses {
+    font-family: 'Poppins', sans-serif;
+    color: #eee;
+}
+
+.manage-courses .container {
+    background: #262626;
+    padding: 25px 30px;
+    border-radius: 20px;
+}
+
+.manage-courses h2, .manage-courses h3 {
+    color: #00c6ff;
+    text-align: center;
+}
+
+.manage-courses .btn-back {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 20px;
+    background: #262626;
+    color: #00c6ff;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.manage-courses .btn-back:hover {
+    background: #1f1f1f;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* Form inside manage-courses */
+.manage-courses form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.manage-courses form input,
+.manage-courses form textarea,
+.manage-courses form button {
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.manage-courses form input,
+.manage-courses form textarea {
+    background: #262626;
+    color: #eee;
+}
+
+.manage-courses form textarea {
+    width: 100%;
+    height: 80px;
+}
+
+.manage-courses form input::placeholder,
+.manage-courses form textarea::placeholder {
+    color: #ccc;
+}
+
+.manage-courses form button {
+    background: #00c6ff;
+    color: #1a1a1a;
+    cursor: pointer;
+    width: 100%;
+    max-width: 200px;
+}
+
+.manage-courses form button:hover {
+    background: #007bff;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* Table inside manage-courses */
+.manage-courses table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.manage-courses th, .manage-courses td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+.manage-courses th {
+    background: #262626;
+    color: #00c6ff;
+}
+
+.manage-courses tr:nth-child(even) {
+    background: #1f1f1f;
+}
+
+.manage-courses a.btn-delete {
+    background: #dc3545;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.manage-courses a.btn-delete:hover {
+    background: #c82333;
+    transform: scale(1.03);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .manage-courses form input,
+    .manage-courses form textarea {
+        width: 100%;
+    }
+    .manage-courses table, 
+    .manage-courses thead, 
+    .manage-courses tbody, 
+    .manage-courses th, 
+    .manage-courses td, 
+    .manage-courses tr {
+        display: block;
+    }
+    .manage-courses th {
+        display: none;
+    }
+    .manage-courses td {
+        padding: 10px;
+        border: none;
+        position: relative;
+        padding-left: 50%;
+    }
+    .manage-courses td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: bold;
+        color: #00c6ff;
+    }
+}
